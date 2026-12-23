@@ -1,0 +1,179 @@
+.hero-kv {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  height: clamp(720px, 100vh, 950px);
+  margin: 0 auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.hero-kv__grid {
+  align-items: center;
+  height: 100%;
+  position: relative;
+  z-index: 6;
+  pointer-events: none;
+}
+
+/* 좌측 타이포그래피 블록 (12칼럼 중 1~6칼럼) */
+.hero-kv__typo-col {
+  grid-column: 1 / 7;
+  justify-self: start;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  user-select: none;
+  z-index: 5;
+}
+
+.hero-kv__micro-label {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.25vw, 24px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.013em;
+  color: var(--color-primary);
+  margin-bottom: clamp(14px, 1.45vw, 28px);
+  transition: color 0.4s ease;
+}
+
+.hero-kv__wordmark {
+  display: inline-grid;
+  grid-template-columns: auto auto auto;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: clamp(4px, 0.5vw, 10px);
+  row-gap: clamp(4px, 0.5vw, 10px);
+  font-family: var(--font-display);
+  font-size: clamp(4.2rem, 13.02vw, 250px);
+  font-weight: 400;
+  line-height: 0.88;
+  color: var(--color-primary);
+  letter-spacing: -0.02em;
+  transition: color 0.4s ease;
+}
+
+.hero-kv__char {
+  display: inline-block;
+}
+
+.hero-kv__char--p {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.hero-kv__char--rt {
+  grid-column: 3;
+  grid-row: 1;
+}
+
+.hero-kv__char--f {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: center;
+}
+
+.hero-kv__char--lio {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+/* 가운데 세로 캡슐형 'o' 다크/라이트 토글 스위치 (1920 기준 158×366, 원 137×137) */
+.hero-kv__toggle {
+  --toggle-w: clamp(48px, 8.23vw, 158px);
+  --toggle-h: clamp(112px, 19.06vw, 366px);
+  --dot-size: clamp(41px, 7.135vw, 137px);
+  --toggle-pad: calc((var(--toggle-w) - var(--dot-size)) / 2);
+
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  width: var(--toggle-w);
+  height: var(--toggle-h);
+  margin: 0.02em 0.02em;
+  border-radius: 9999px;
+  border: none;
+  background-color: var(--color-primary);
+  cursor: pointer;
+  pointer-events: auto;
+  padding: 0;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s ease;
+}
+
+.hero-kv__toggle:hover {
+  transform: scale(1.03);
+}
+
+.hero-kv__toggle:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 4px;
+}
+
+.hero-kv__toggle-dot {
+  position: absolute;
+  left: 50%;
+  bottom: var(--toggle-pad);
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  transform: translate(-50%, 0);
+  transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 0.4s ease;
+  will-change: transform;
+}
+
+/* 다크 모드 활성화 시 원형이 캡슐 상단으로 이동 */
+.hero-kv__toggle[aria-pressed='true'] .hero-kv__toggle-dot {
+  transform: translate(
+    -50%,
+    calc(-1 * (var(--toggle-h) - var(--dot-size) - 2 * var(--toggle-pad)))
+  );
+}
+
+.hero-kv__sub-label {
+  align-self: flex-end;
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 1.25vw, 24px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.013em;
+  color: var(--color-primary);
+  margin-top: clamp(4px, 0.45vw, 8px);
+  transition: color 0.4s ease;
+}
+
+/* 태블릿 & 모바일 반응형 */
+@media (max-width: 1024px) {
+  .hero-kv {
+    height: auto;
+    min-height: 100svh;
+    padding-top: 96px;
+    padding-bottom: 48px;
+  }
+
+  .hero-kv__grid {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-kv__wordmark {
+    font-size: clamp(4.2rem, 19vw, 6.2rem);
+  }
+
+  .hero-kv__toggle {
+    --toggle-w: clamp(44px, 11vw, 64px);
+    --toggle-h: clamp(102px, 25.5vw, 148px);
+    --dot-size: clamp(38px, 9.5vw, 55px);
+  }
+}

@@ -1,0 +1,205 @@
+.about-section {
+  width: 100%;
+  max-width: 1920px;
+  min-height: clamp(720px, 100vh, 950px);
+  margin: 0 auto;
+  padding: 120px 0;
+  display: flex;
+  align-items: center;
+}
+
+.about-section__title {
+  grid-column: 1 / -1;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 3vw, 56px);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.013em;
+  color: var(--color-primary);
+  margin-bottom: clamp(32px, 3vw, 56px);
+  transition: color 0.4s ease;
+}
+
+/* 좌측 원형 프로필 영역 (12칼럼 중 1~4칼럼) */
+.about-section__profile-col {
+  grid-column: 1 / 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding-top: 8px;
+}
+
+.about-section__avatar-shape {
+  width: clamp(200px, 17.8125vw, 342px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(18, 17, 255, 0.12),
+    rgba(18, 17, 255, 0.04) 65%,
+    rgba(255, 91, 38, 0.08)
+  );
+  border: 2px solid var(--color-border);
+  transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+[data-theme='dark'] .about-section__avatar-shape {
+  background: radial-gradient(
+    circle at 32% 28%,
+    rgba(255, 255, 255, 0.14),
+    rgba(255, 255, 255, 0.04) 65%,
+    rgba(18, 17, 255, 0.18)
+  );
+}
+
+/* 우측 소개 & 정보 영역 (12칼럼 중 5~12칼럼) */
+.about-section__content-col {
+  grid-column: 5 / 13;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-section__catchphrase {
+  font-family: var(--font-body);
+  font-size: clamp(1.5rem, 2.5vw, 48px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #1213ea;
+  margin-bottom: clamp(16px, 1.25vw, 24px);
+  transition: color 0.4s ease;
+}
+
+[data-theme='dark'] .about-section__catchphrase {
+  color: #ffffff;
+}
+
+.about-section__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15em;
+  margin-bottom: clamp(32px, 2.8vw, 52px);
+}
+
+.about-section__paragraph {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.042vw, 20px);
+  font-weight: 300;
+  line-height: 1.65;
+  color: #222222;
+  white-space: pre-line;
+  transition: color 0.4s ease;
+}
+
+[data-theme='dark'] .about-section__paragraph {
+  color: #d4d4d8;
+}
+
+/* 하단 2×2 정보 그리드 */
+.about-section__info-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 2.3vw, 44px) clamp(24px, 2.5vw, 48px);
+}
+
+.about-section__info-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 1.25vw, 24px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.013em;
+  color: var(--color-primary);
+  margin-bottom: 12px;
+  transition: color 0.4s ease;
+}
+
+.about-section__period {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 300;
+  line-height: 1.4;
+  color: #6b7280;
+  margin-bottom: 6px;
+  transition: color 0.4s ease;
+}
+
+[data-theme='dark'] .about-section__period {
+  color: #a1a1aa;
+}
+
+.about-section__detail,
+.about-section__list-item {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 1.042vw, 20px);
+  font-weight: 300;
+  line-height: 1.55;
+  color: #222222;
+  transition: color 0.4s ease;
+}
+
+[data-theme='dark'] .about-section__detail,
+[data-theme='dark'] .about-section__list-item {
+  color: #d4d4d8;
+}
+
+.about-section__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.about-section__skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.about-section__skill-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  transition: transform 0.22s ease;
+}
+
+.about-section__skill-item:hover {
+  transform: translateY(-4px);
+}
+
+.about-section__skill-icon {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+@media (max-width: 1024px) {
+  .about-section {
+    min-height: auto;
+    padding: 80px 0;
+  }
+
+  .about-section__profile-col {
+    grid-column: 1 / -1;
+    justify-content: center;
+    margin-bottom: 36px;
+  }
+
+  .about-section__content-col {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 768px) {
+  .about-section {
+    padding: 72px 0;
+  }
+
+  .about-section__info-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+}
