@@ -3,53 +3,107 @@
   max-width: 1920px;
   min-height: clamp(720px, 100vh, 950px);
   margin: 0 auto;
-  padding: 120px 0;
+  padding: 66px 0 120px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
 }
 
 .about-section__title {
   grid-column: 1 / -1;
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 3vw, 56px);
-  font-weight: 400;
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(2.25rem, 3.333vw, 64px);
+  font-weight: 600;
   line-height: 1.1;
-  letter-spacing: -0.013em;
-  color: var(--color-primary);
-  margin-bottom: clamp(32px, 3vw, 56px);
+  letter-spacing: -0.01em;
+  color: #1213ea;
+  margin-bottom: 60px;
   transition: color 0.4s ease;
 }
 
-/* 좌측 원형 프로필 영역 (12칼럼 중 1~4칼럼) */
+[data-theme='dark'] .about-section__title {
+  color: #ffffff;
+}
+
+/* 좌측 사각 프로필 & 인적사항 영역 (12칼럼 중 1~4칼럼) */
 .about-section__profile-col {
   grid-column: 1 / 5;
   display: flex;
+  flex-direction: column;
   align-items: flex-start;
-  justify-content: flex-start;
-  padding-top: 8px;
+  padding-top: 0;
 }
 
 .about-section__avatar-shape {
-  width: clamp(200px, 17.8125vw, 342px);
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle at 32% 28%,
-    rgba(18, 17, 255, 0.12),
-    rgba(18, 17, 255, 0.04) 65%,
+  width: clamp(220px, 17.8125vw, 342px);
+  aspect-ratio: 342 / 395;
+  border-radius: 0;
+  background: linear-gradient(
+    145deg,
+    rgba(18, 19, 234, 0.1),
+    rgba(18, 19, 234, 0.03) 60%,
     rgba(255, 91, 38, 0.08)
   );
-  border: 2px solid var(--color-border);
+  border: 1px solid var(--color-border);
+  margin-bottom: 30px;
   transition: background 0.4s ease, border-color 0.4s ease;
 }
 
 [data-theme='dark'] .about-section__avatar-shape {
-  background: radial-gradient(
-    circle at 32% 28%,
-    rgba(255, 255, 255, 0.14),
-    rgba(255, 255, 255, 0.04) 65%,
-    rgba(18, 17, 255, 0.18)
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.04) 60%,
+    rgba(18, 19, 234, 0.18)
   );
+}
+
+.about-section__contact-list {
+  width: clamp(220px, 17.8125vw, 342px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-section__contact-row {
+  display: flex;
+  align-items: baseline;
+}
+
+.about-section__contact-label {
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(1.1rem, 1.25vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #1213ea;
+  transition: color 0.4s ease;
+}
+
+[data-theme='dark'] .about-section__contact-label {
+  color: #ffffff;
+}
+
+.about-section__contact-value {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
+  font-weight: 300;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #262626;
+  word-break: break-all;
+  transition: color 0.4s ease, opacity 0.2s ease;
+}
+
+a.about-section__contact-value:hover {
+  opacity: 0.7;
+}
+
+[data-theme='dark'] .about-section__contact-value {
+  color: #d4d4d8;
 }
 
 /* 우측 소개 & 정보 영역 (12칼럼 중 5~12칼럼) */
@@ -83,10 +137,11 @@
 
 .about-section__paragraph {
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.042vw, 20px);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
   font-weight: 300;
   line-height: 1.65;
-  color: #222222;
+  letter-spacing: 0;
+  color: #262626;
   white-space: pre-line;
   transition: color 0.4s ease;
 }
@@ -103,14 +158,20 @@
 }
 
 .about-section__info-heading {
-  font-family: var(--font-display);
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
   font-size: clamp(1.1rem, 1.25vw, 24px);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.2;
-  letter-spacing: -0.013em;
-  color: var(--color-primary);
+  letter-spacing: -0.01em;
+  color: #1213ea;
   margin-bottom: 12px;
   transition: color 0.4s ease;
+}
+
+[data-theme='dark'] .about-section__info-heading {
+  color: #ffffff;
 }
 
 .about-section__period {
@@ -118,7 +179,8 @@
   font-size: 14px;
   font-weight: 300;
   line-height: 1.4;
-  color: #6b7280;
+  letter-spacing: 0;
+  color: #262626;
   margin-bottom: 6px;
   transition: color 0.4s ease;
 }
@@ -130,10 +192,11 @@
 .about-section__detail,
 .about-section__list-item {
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 1.042vw, 20px);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
   font-weight: 300;
   line-height: 1.55;
-  color: #222222;
+  letter-spacing: 0;
+  color: #262626;
   transition: color 0.4s ease;
 }
 
@@ -184,7 +247,7 @@
 
   .about-section__profile-col {
     grid-column: 1 / -1;
-    justify-content: center;
+    align-items: center;
     margin-bottom: 36px;
   }
 

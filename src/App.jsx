@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Routes, Route } from 'react-router-dom';
-import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import Home from '@/pages/Home';
 import NotFound from '@/pages/NotFound';
@@ -21,7 +20,6 @@ function App() {
 
   return (
     <div className="app-wrapper">
-      <Header />
       <main>
         <Routes>
           <Route

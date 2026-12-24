@@ -42,13 +42,39 @@ function AboutSection() {
           {about.title}
         </h2>
 
-        {/* 좌측 원형 프로필 도형 (342×342 기준) */}
+        {/* 좌측 사각 프로필 도형 (342×395) & 기본 정보 */}
         <div className="about-section__profile-col about-reveal">
           <div
             className="about-section__avatar-shape"
             role="img"
             aria-label="프로필 이미지 영역"
           />
+
+          <dl className="about-section__contact-list">
+            {about.contactInfo.map((item) => (
+              <div
+                key={item.label}
+                className="about-section__contact-row"
+                style={{ gap: `${item.gap}px` }}
+              >
+                <dt className="about-section__contact-label">{item.label}</dt>
+                <dd>
+                  {item.href ? (
+                    <a
+                      href={item.href}
+                      className="about-section__contact-value"
+                    >
+                      {item.value}
+                    </a>
+                  ) : (
+                    <span className="about-section__contact-value">
+                      {item.value}
+                    </span>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </div>
 
         {/* 우측 소개글 & 2×2 정보 그리드 */}

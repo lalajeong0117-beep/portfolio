@@ -1,0 +1,179 @@
+.sonex-design-section {
+  --sonex-font-color: #262626;
+
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  min-height: clamp(720px, 100vh, 950px);
+  margin: 0 auto;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  overflow: hidden;
+  display: flex;
+}
+
+.sonex-design-section__grid {
+  padding-top: clamp(64px, 5vw, 96px);
+  padding-bottom: clamp(56px, 4.5vw, 86px);
+  align-content: start;
+  row-gap: clamp(40px, 3.8vw, 72px);
+}
+
+.sonex-design-section__category {
+  grid-column: 1 / -1;
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(1.1rem, 1.25vw, 24px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--sonex-font-color);
+  margin-bottom: clamp(8px, 1vw, 20px);
+}
+
+/* 상단 행: DESGIN CONCEPT & TYPOGRAPHY 상단 수평 정렬 */
+.sonex-design-section__concept {
+  grid-column: 1 / 6;
+  align-self: start;
+}
+
+.sonex-design-section__typography {
+  grid-column: 7 / 13;
+  align-self: start;
+}
+
+/* 하단 행: PRODUCT DESIGN & USED COLOR 상단 수평 정렬 */
+.sonex-design-section__product {
+  grid-column: 1 / 6;
+  align-self: start;
+}
+
+.sonex-design-section__color {
+  grid-column: 7 / 13;
+  align-self: start;
+}
+
+.sonex-design-section__heading {
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(1rem, 1.042vw, 20px);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--sonex-font-color);
+  margin-bottom: clamp(16px, 1.4vw, 26px);
+}
+
+.sonex-design-section__paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1em;
+}
+
+.sonex-design-section__body {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
+  font-weight: 300;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: var(--sonex-font-color);
+}
+
+.sonex-design-section__divider {
+  width: 100%;
+  height: 1px;
+  background-color: rgba(38, 38, 38, 0.5);
+  margin-top: clamp(28px, 2.8vw, 54px);
+}
+
+/* PRODUCT DESIGN 3종 헤드폰 */
+.sonex-design-section__headphones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 24px);
+  align-items: end;
+}
+
+.sonex-design-section__headphone-item {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+.sonex-design-section__headphone-img {
+  width: 100%;
+  max-width: 170px;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sonex-design-section__headphone-item:hover .sonex-design-section__headphone-img {
+  transform: translateY(-6px);
+}
+
+/* 단일 가로형 제품 이미지 (AUREN 만년필 등) */
+.sonex-design-section__single-product {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sonex-design-section__single-product:hover {
+  transform: translateY(-4px);
+}
+
+/* TYPOGRAPHY 대형 로고 이미지 */
+.sonex-design-section__typo-img {
+  width: clamp(220px, 25vw, 480px);
+  height: auto;
+  object-fit: contain;
+  margin-bottom: clamp(20px, 1.8vw, 34px);
+}
+
+/* USED COLOR 영역 */
+.sonex-design-section__swatches {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.25vw, 24px);
+  margin-bottom: clamp(16px, 1.4vw, 26px);
+}
+
+.sonex-design-section__swatch {
+  height: clamp(64px, 4.8vw, 92px);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(0.9rem, 0.9375vw, 18px);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+@media (max-width: 1024px) {
+  .sonex-design-section {
+    min-height: auto;
+  }
+
+  .sonex-design-section__grid {
+    padding-top: 72px;
+    padding-bottom: 64px;
+    row-gap: 44px;
+  }
+
+  .sonex-design-section__concept,
+  .sonex-design-section__typography,
+  .sonex-design-section__product,
+  .sonex-design-section__color {
+    grid-column: 1 / -1;
+    align-self: start;
+  }
+}
