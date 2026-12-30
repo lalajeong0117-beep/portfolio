@@ -14,22 +14,22 @@ function ProjectIntroSection({ data }) {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.from(sectionRef.current.querySelectorAll('.sonex-reveal'), {
-        y: 30,
-        opacity: 0,
-        duration: 0.75,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform,opacity',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 76%',
-          once: true,
-        },
-      });
+      // 서브페이지 최상단 KV이므로 ScrollTrigger 없이 마운트 즉시 순차 페이드업
+      gsap.fromTo(
+        sectionRef.current.querySelectorAll('.sonex-reveal'),
+        { y: 26, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+        }
+      );
 
       if (data.productImage && productRef.current) {
-        const floatTween = gsap.fromTo(
+        gsap.fromTo(
           productRef.current,
           { y: 10, rotation: -0.8 },
           {
@@ -39,15 +39,19 @@ function ProjectIntroSection({ data }) {
             repeat: -1,
             yoyo: true,
             ease: 'sine.inOut',
-            paused: true,
           }
         );
 
-        ScrollTrigger.create({
-          trigger: sectionRef.current,
-          start: 'top 90%',
-          onEnter: () => floatTween.play(),
-          onEnterBack: () => floatTween.play(),
+        // 스크롤에 따른 미세 패럴랙스 깊이감
+        gsap.to(sectionRef.current.querySelector('.sonex-section__visual-col'), {
+          y: -36,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.8,
+          },
         });
       }
     }, sectionRef);
@@ -60,7 +64,10 @@ function ProjectIntroSection({ data }) {
       id={data.id}
       ref={sectionRef}
       className="sonex-section"
-      style={{ backgroundImage: `url(${data.bgImage})` }}
+      style={{
+        backgroundImage: `url(${data.bgImage})`,
+        ...(data.fontColor ? { '--sonex-font-color': data.fontColor } : {}),
+      }}
       aria-labelledby={`${data.id}-heading`}
     >
       <div className="grid-container sonex-section__grid">
@@ -74,12 +81,21 @@ function ProjectIntroSection({ data }) {
             id={`${data.id}-heading`}
             className="sonex-section__logo-wrap sonex-reveal"
           >
-            <img
-              src={data.logo}
-              alt={data.logoAlt || '브랜드 로고'}
-              className="sonex-section__logo"
-              loading="lazy"
-            />
+            {data.logo ? (
+              <img
+                src={data.logo}
+                alt={data.logoAlt || '브랜드 로고'}
+                className="sonex-section__logo"
+                loading="lazy"
+              />
+            ) : (
+              <span
+                className="sonex-section__title-text"
+                style={{ fontFamily: data.titleFont }}
+              >
+                {data.titleText}
+              </span>
+            )}
           </h2>
 
           <h3 className="sonex-section__overview-title sonex-reveal">
@@ -109,6 +125,12 @@ function ProjectIntroSection({ data }) {
           </div>
 
           <dl className="sonex-section__meta sonex-reveal">
+            {data.periodTitle && (
+              <div className="sonex-section__meta-row sonex-section__meta-row--period">
+                <dt className="sonex-section__meta-label">{data.periodTitle}</dt>
+                <dd className="sonex-section__meta-value">{data.periodText}</dd>
+              </div>
+            )}
             <div className="sonex-section__meta-row">
               <dt className="sonex-section__meta-label">{data.processTitle}</dt>
               <dd className="sonex-section__meta-value">{data.processText}</dd>
@@ -122,7 +144,11 @@ function ProjectIntroSection({ data }) {
                     src={item.icon}
                     alt={item.label}
                     title={item.label}
-                    className="sonex-section__program-icon"
+                    className={`sonex-section__program-icon${
+                      data.whiteProgramIcons && item.isWhite
+                        ? ' sonex-section__program-icon--white'
+                        : ''
+                    }`}
                   />
                 ))}
               </dd>

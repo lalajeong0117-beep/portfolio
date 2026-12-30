@@ -4,7 +4,8 @@
   position: relative;
   width: 100%;
   max-width: 1920px;
-  min-height: clamp(720px, 100vh, 950px);
+  height: 100vh;
+  min-height: clamp(720px, 100svh, 950px);
   margin: 0 auto;
   background-size: cover;
   background-position: center;
@@ -13,11 +14,47 @@
   display: flex;
 }
 
+.sonex-design-section--centered {
+  align-items: center;
+}
+
+.sonex-design-section--centered .sonex-design-section__grid {
+  padding-top: clamp(48px, 4vw, 72px);
+  padding-bottom: clamp(48px, 4vw, 72px);
+  align-content: center;
+}
+
 .sonex-design-section__grid {
-  padding-top: clamp(64px, 5vw, 96px);
-  padding-bottom: clamp(56px, 4.5vw, 86px);
+  padding-top: clamp(56px, 4.5vw, 86px);
+  padding-bottom: clamp(48px, 4vw, 76px);
   align-content: start;
-  row-gap: clamp(40px, 3.8vw, 72px);
+  row-gap: clamp(32px, 3.2vw, 60px);
+}
+
+.sonex-design-section__header {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(4px, 0.8vw, 16px);
+}
+
+.sonex-design-section__system-title {
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(1.1rem, 1.25vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--sonex-font-color);
+  margin-bottom: 20px;
+}
+
+.sonex-design-section__system-subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--sonex-font-color);
 }
 
 .sonex-design-section__category {
@@ -55,6 +92,14 @@
   align-self: start;
 }
 
+.sonex-design-section__color--left {
+  grid-column: 1 / 6;
+}
+
+.sonex-design-section__product--right {
+  grid-column: 7 / 13;
+}
+
 .sonex-design-section__heading {
   font-family: var(--font-roboto);
   font-optical-sizing: auto;
@@ -87,6 +132,10 @@
   height: 1px;
   background-color: rgba(38, 38, 38, 0.5);
   margin-top: clamp(28px, 2.8vw, 54px);
+}
+
+.sonex-design-section__divider--light {
+  background-color: rgba(253, 253, 253, 0.55);
 }
 
 /* PRODUCT DESIGN 3종 헤드폰 */
@@ -128,12 +177,45 @@
   transform: translateY(-4px);
 }
 
-/* TYPOGRAPHY 대형 로고 이미지 */
+/* TYPOGRAPHY 대형 로고 이미지 & 텍스트 */
 .sonex-design-section__typo-img {
   width: clamp(220px, 25vw, 480px);
   height: auto;
   object-fit: contain;
   margin-bottom: clamp(20px, 1.8vw, 34px);
+}
+
+.sonex-design-section__typo-text {
+  font-size: clamp(2.8rem, 6.25vw, 120px);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--sonex-font-color);
+  margin-bottom: clamp(20px, 1.8vw, 34px);
+}
+
+/* PRODUCT DESIGN 캠핑카 2종 (284×133, 296×148) */
+.sonex-design-section__vehicles {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(16px, 2vw, 36px);
+}
+
+.sonex-design-section__vehicle--adventure {
+  width: clamp(140px, 14.79vw, 284px);
+  aspect-ratio: 284 / 133;
+}
+
+.sonex-design-section__vehicle--urban {
+  width: clamp(146px, 15.42vw, 296px);
+  aspect-ratio: 296 / 148;
+}
+
+.sonex-design-section__vehicle-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
 /* USED COLOR 영역 */
@@ -142,6 +224,19 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(12px, 1.25vw, 24px);
   margin-bottom: clamp(16px, 1.4vw, 26px);
+}
+
+.sonex-design-section__swatches--fixed {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.04vw, 20px);
+  max-width: 586px;
+}
+
+.sonex-design-section__swatches--fixed .sonex-design-section__swatch {
+  width: 100%;
+  height: clamp(64px, 5.47vw, 105px);
+  border-radius: 10px;
 }
 
 .sonex-design-section__swatch {
@@ -163,7 +258,17 @@
     min-height: auto;
   }
 
-  .sonex-design-section__grid {
+  .sonex-design-section--centered {
+  align-items: center;
+}
+
+.sonex-design-section--centered .sonex-design-section__grid {
+  padding-top: clamp(48px, 4vw, 72px);
+  padding-bottom: clamp(48px, 4vw, 72px);
+  align-content: center;
+}
+
+.sonex-design-section__grid {
     padding-top: 72px;
     padding-bottom: 64px;
     row-gap: 44px;

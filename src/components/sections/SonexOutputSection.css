@@ -1,0 +1,54 @@
+.sonex-output-section {
+  --sonex-font-color: #262626;
+
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding-top: clamp(60px, 5.21vw, 100px);
+  padding-bottom: 0;
+}
+
+.sonex-output-section__header {
+  grid-column: 1 / -1;
+  margin-bottom: clamp(48px, 8.33vw, 160px);
+}
+
+.sonex-output-section__title {
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(1.1rem, 1.25vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--sonex-font-color);
+  margin-bottom: 20px;
+}
+
+.sonex-output-section__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--sonex-font-color);
+}
+
+/* 12칼럼 중 2~11칼럼 배치 */
+.sonex-output-section__media {
+  grid-column: 2 / 12;
+}
+
+.sonex-output-section__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 0.5px solid #f7f7f7;
+  box-shadow: 0 2px 6px rgba(98, 98, 98, 0.08);
+}
+
+@media (max-width: 1024px) {
+  .sonex-output-section__media {
+    grid-column: 1 / -1;
+  }
+}

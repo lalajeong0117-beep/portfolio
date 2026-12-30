@@ -2,182 +2,105 @@
   position: relative;
   width: 100%;
   max-width: 1920px;
-  height: clamp(720px, 100vh, 950px);
+  height: clamp(640px, 100vh, 950px);
   margin: 0 auto;
+  background-color: var(--main-color);
   overflow: hidden;
-  display: flex;
-  align-items: center;
 }
 
-.hero-kv__grid {
-  align-items: center;
-  height: 100%;
-  position: relative;
-  z-index: 6;
-  pointer-events: none;
-}
-
-/* 좌측 타이포그래피 블록 (12칼럼 중 1~6칼럼) */
-.hero-kv__typo-col {
-  grid-column: 1 / 7;
-  justify-self: start;
-  width: fit-content;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  user-select: none;
-  z-index: 5;
-}
-
-.hero-kv__micro-label {
-  font-family: var(--font-roboto);
-  font-optical-sizing: auto;
-  font-variation-settings: 'wdth' 100;
-  font-size: clamp(0.875rem, 1.25vw, 24px);
-  font-weight: 600;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: var(--color-primary);
-  margin-left: clamp(4px, 0.68vw, 13px);
-  margin-bottom: clamp(14px, 1.45vw, 28px);
-  transition: color 0.4s ease;
-}
-
-.hero-kv__wordmark {
-  display: inline-grid;
-  grid-template-columns: auto auto auto;
-  grid-template-rows: auto auto;
-  align-items: center;
-  column-gap: clamp(4px, 0.5vw, 10px);
-  row-gap: clamp(4px, 0.5vw, 10px);
-  font-family: var(--font-display);
-  font-size: clamp(4.2rem, 13.02vw, 250px);
-  font-weight: 400;
-  line-height: 0.88;
-  color: var(--color-primary);
-  letter-spacing: -0.02em;
-  transition: color 0.4s ease;
-}
-
-.hero-kv__char {
-  display: inline-block;
-}
-
-.hero-kv__char--p {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.hero-kv__char--rt {
-  grid-column: 3;
-  grid-row: 1;
-}
-
-.hero-kv__char--f {
-  grid-column: 1;
-  grid-row: 2;
-  justify-self: center;
-}
-
-.hero-kv__char--lio {
-  grid-column: 3;
-  grid-row: 2;
-}
-
-/* 가운데 세로 캡슐형 'o' 다크/라이트 토글 스위치 (1920 기준 158×366, 원 137×137) */
-.hero-kv__toggle {
-  --toggle-w: clamp(48px, 8.23vw, 158px);
-  --toggle-h: calc(var(--toggle-w) * 2.3164557);
-  --dot-size: calc(var(--toggle-w) * 0.8670886);
-  --toggle-pad: calc((var(--toggle-w) - var(--dot-size)) / 2);
-
-  grid-column: 2;
-  grid-row: 1 / 3;
-  align-self: center;
-  justify-self: center;
-  position: relative;
-  width: var(--toggle-w);
-  height: var(--toggle-h);
-  margin: 0.02em 0.02em;
-  border-radius: 9999px;
-  border: none;
-  background-color: var(--color-primary);
-  overflow: hidden;
-  cursor: pointer;
-  pointer-events: auto;
-  padding: 0;
-  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.25s ease;
-}
-
-.hero-kv__toggle:hover {
-  transform: scale(1.03);
-}
-
-.hero-kv__toggle:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 4px;
-}
-
-.hero-kv__toggle-dot {
+/* 1920×950 풀스크린 자동 슬라이드 배경 */
+.hero-kv__slider {
   position: absolute;
-  left: 50%;
-  bottom: var(--toggle-pad);
-  width: var(--dot-size);
-  height: var(--dot-size);
-  border-radius: 50%;
-  background-color: var(--color-accent);
-  transform: translate(-50%, 0);
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 0.4s ease;
-  will-change: transform;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  opacity: 0;
+  z-index: 1;
 }
 
-/* 다크 모드 활성화 시 원형이 캡슐 상단으로 이동 */
-.hero-kv__toggle[aria-pressed='true'] .hero-kv__toggle-dot {
-  transform: translate(
-    -50%,
-    calc(-1 * (var(--toggle-h) - var(--dot-size) - 2 * var(--toggle-pad)))
+.hero-kv__track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-kv__slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  z-index: 0;
+}
+
+.hero-kv__slide--active {
+  opacity: 1;
+  z-index: 1;
+}
+
+.hero-kv__slide-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.hero-kv__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.34) 0%,
+    rgba(0, 0, 0, 0.08) 38%,
+    rgba(0, 0, 0, 0) 100%
   );
+  pointer-events: none;
+  z-index: 2;
 }
 
-.hero-kv__sub-label {
-  align-self: flex-end;
-  font-family: var(--font-roboto);
-  font-optical-sizing: auto;
-  font-variation-settings: 'wdth' 100;
-  font-size: clamp(0.875rem, 1.25vw, 24px);
-  font-weight: 600;
-  line-height: 1.1;
+/* 중앙 120px → 좌측 상단 48px로 이동하는 메인 타이포그래피 */
+.hero-kv__headline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.24em;
+  font-family: 'Roboto Condensed', sans-serif;
+  font-size: clamp(2rem, 6.25vw, 120px);
+  font-weight: 700;
+  line-height: 1.05;
   letter-spacing: -0.01em;
-  color: var(--color-primary);
-  margin-top: clamp(4px, 0.45vw, 8px);
-  transition: color 0.4s ease;
+  color: var(--font-color-white);
+  white-space: nowrap;
+  user-select: none;
+  transform-origin: left top;
+  z-index: 3;
+  will-change: transform, top, left;
 }
 
-/* 태블릿 & 모바일 반응형 */
-@media (max-width: 1024px) {
-  .hero-kv {
-    height: auto;
-    min-height: 100svh;
-    padding-top: 96px;
-    padding-bottom: 48px;
-  }
+.hero-kv__token-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
 
-  .hero-kv__grid {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 3rem;
-  }
+.hero-kv__word {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.hero-kv__cross {
+  display: inline-block;
+  color: var(--point-color);
+  font-weight: 700;
+  will-change: transform, opacity;
 }
 
 @media (max-width: 768px) {
-  .hero-kv__wordmark {
-    font-size: clamp(4.2rem, 19vw, 6.2rem);
-  }
-
-  .hero-kv__toggle {
-    --toggle-w: clamp(44px, 11vw, 64px);
+  .hero-kv {
+    height: 100svh;
   }
 }

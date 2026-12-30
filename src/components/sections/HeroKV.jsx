@@ -1,54 +1,138 @@
+import { useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { portfolioData } from '@/data/portfolioData';
 import './HeroKV.css';
 
-function HeroKV({ isDark, onToggleTheme }) {
-  const { owner } = portfolioData;
+function HeroKV() {
+  const heroRef = useRef(null);
+  const headlineRef = useRef(null);
+  const sliderRef = useRef(null);
+  const [activeSlide, setActiveSlide] = useState(0);
+  const { kvSlides } = portfolioData;
+
+  useEffect(() => {
+    let intervalId = null;
+
+    const ctx = gsap.context(() => {
+      const heroEl = heroRef.current;
+      const headlineEl = headlineRef.current;
+      const tokens = headlineEl.querySelectorAll('.hero-reveal');
+
+      // 초기 중앙 정렬 (xPercent: -50, yPercent: -50)
+      gsap.set(headlineEl, { xPercent: -50, yPercent: -50, scale: 1 });
+      gsap.set(tokens, { yPercent: 115, opacity: 0 });
+      gsap.set(sliderRef.current, { opacity: 0 });
+
+      const heroWidth = heroEl.clientWidth;
+      const leftMargin =
+        heroWidth >= 1920
+          ? 240
+          : Math.max(20, Math.min(240, heroWidth * 0.125));
+      const topMargin = heroWidth >= 1024 ? 42 : 24;
+      const targetScale = heroWidth >= 768 ? 48 / 120 : 0.55;
+
+      const introTl = gsap.timeline();
+
+      // 1단계: 왼쪽부터 오른쪽 순서대로 차례대로 페이드업
+      introTl
+        .to(tokens, {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.55,
+          stagger: 0.14,
+          ease: 'power3.out',
+        })
+        // 2단계: 전체 등장 후 작아지면서(48px) 좌측 상단으로 이동 + 배경 이미지 등장
+        .to(
+          headlineEl,
+          {
+            top: topMargin,
+            left: leftMargin,
+            xPercent: 0,
+            yPercent: 0,
+            scale: targetScale,
+            duration: 0.85,
+            ease: 'power3.inOut',
+          },
+          '+=0.25'
+        )
+        .to(
+          sliderRef.current,
+          {
+            opacity: 1,
+            duration: 0.5,
+            ease: 'power2.out',
+          },
+          '<'
+        );
+
+      // 3단계: kv1 ~ kv7 페이드·슬라이드 없이 바로바로 컷 전환 (무한 반복)
+      introTl.call(() => {
+        intervalId = window.setInterval(() => {
+          setActiveSlide((prev) => (prev + 1) % kvSlides.length);
+        }, 1200);
+      });
+    }, heroRef);
+
+    return () => {
+      if (intervalId) window.clearInterval(intervalId);
+      ctx.revert();
+    };
+  }, [kvSlides.length]);
 
   return (
-    <section className="hero-kv" aria-labelledby="hero-kv-heading">
-      <div className="grid-container hero-kv__grid">
-        {/* 좌측 메인 타이포그래피 블록 */}
-        <div className="hero-kv__typo-col">
-          <p className="hero-kv__micro-label">{owner.microLabel}</p>
-
-          <h1 id="hero-kv-heading" className="hero-kv__wordmark">
-            <span className="sr-only">Portfolio — {owner.role}</span>
-
-            <span className="hero-kv__char hero-kv__char--p" aria-hidden="true">
-              P
-            </span>
-
-            <button
-              type="button"
-              className="hero-kv__toggle"
-              aria-pressed={isDark}
-              aria-label={
-                isDark
-                  ? '어두운 테마 켜짐, 클릭하여 밝은 테마로 전환'
-                  : '밝은 테마 켜짐, 클릭하여 어두운 테마로 전환'
-              }
-              title={isDark ? '라이트 모드로 전환' : '다크 모드로 전환'}
-              onClick={onToggleTheme}
+    <section
+      ref={heroRef}
+      className="hero-kv"
+      aria-labelledby="hero-kv-heading"
+    >
+      {/* 1920×950 풀스크린 즉시 전환 배경 */}
+      <div ref={sliderRef} className="hero-kv__slider" aria-hidden="true">
+        <div className="hero-kv__track">
+          {kvSlides.map((slide, idx) => (
+            <div
+              key={slide.id}
+              className={`hero-kv__slide${
+                idx === activeSlide ? ' hero-kv__slide--active' : ''
+              }`}
             >
-              <span className="hero-kv__toggle-dot" aria-hidden="true" />
-            </button>
-
-            <span className="hero-kv__char hero-kv__char--rt" aria-hidden="true">
-              rt
-            </span>
-
-            <span className="hero-kv__char hero-kv__char--f" aria-hidden="true">
-              f
-            </span>
-
-            <span className="hero-kv__char hero-kv__char--lio" aria-hidden="true">
-              lio
-            </span>
-          </h1>
-
-          <p className="hero-kv__sub-label">{owner.role}</p>
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                className="hero-kv__slide-img"
+              />
+            </div>
+          ))}
         </div>
+        <div className="hero-kv__scrim" />
       </div>
+
+      {/* 중앙 120px → 좌측 상단 48px 타이포그래피 */}
+      <h1
+        id="hero-kv-heading"
+        ref={headlineRef}
+        className="hero-kv__headline"
+      >
+        <span className="hero-kv__token-mask">
+          <span className="hero-kv__word hero-reveal">DESIGN</span>
+        </span>
+        <span className="hero-kv__token-mask">
+          <span className="hero-kv__cross hero-reveal" aria-hidden="true">
+            ×
+          </span>
+        </span>
+        <span className="hero-kv__token-mask">
+          <span className="hero-kv__word hero-reveal">CODE</span>
+        </span>
+        <span className="hero-kv__token-mask">
+          <span className="hero-kv__cross hero-reveal" aria-hidden="true">
+            ×
+          </span>
+        </span>
+        <span className="hero-kv__token-mask">
+          <span className="hero-kv__word hero-reveal">CURIOSITY</span>
+        </span>
+      </h1>
     </section>
   );
 }

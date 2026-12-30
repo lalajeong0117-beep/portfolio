@@ -1,0 +1,149 @@
+.sonex-devices-section {
+  --sonex-font-color: #262626;
+
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  height: 100vh;
+  min-height: clamp(720px, 100svh, 950px);
+  margin: 0 auto;
+  padding-top: clamp(72px, 9.27vw, 178px);
+  padding-bottom: clamp(48px, 4vw, 76px);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.sonex-devices-section__grid {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.sonex-devices-section__header {
+  margin-bottom: clamp(32px, 3.125vw, 60px);
+}
+
+.sonex-devices-section__title {
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(1.1rem, 1.25vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--sonex-font-color);
+  margin-bottom: 20px;
+}
+
+.sonex-devices-section__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
+  font-weight: 300;
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+  color: var(--sonex-font-color);
+}
+
+/* 4종 디바이스 오버랩 스테이지 */
+.sonex-devices-section__stage {
+  position: relative;
+  width: 100%;
+  flex: 1;
+  min-height: 460px;
+}
+
+.sonex-device {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin: 0;
+}
+
+.sonex-device__label {
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(0.875rem, 0.9375vw, 18px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: #777777;
+}
+
+.sonex-device__img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 0.5px solid #f7f7f7;
+  box-shadow: 0 2px 6px rgba(98, 98, 98, 0.08);
+  border-radius: 4px;
+}
+
+/* PC (상단 중앙·우측 배경 레이어, 라벨은 이미지 위 10px) */
+.sonex-device--pc {
+  top: 0;
+  left: 26%;
+  width: 56%;
+  z-index: 1;
+  gap: 10px;
+}
+
+/* NOTEBOOK (좌측 하단 오버랩, 라벨은 이미지 아래 10px) */
+.sonex-device--notebook {
+  bottom: 0;
+  left: 17%;
+  width: 31%;
+  z-index: 2;
+  gap: 10px;
+}
+
+/* TABLET (중앙 우측 오버랩, 라벨은 이미지 아래 10px) */
+.sonex-device--tablet {
+  bottom: 0;
+  left: 50%;
+  width: 23.5%;
+  z-index: 3;
+  gap: 10px;
+}
+
+/* MOBILE (우측 끝, 라벨은 이미지 아래 10px) */
+.sonex-device--mobile {
+  bottom: 0;
+  left: 75.5%;
+  width: 8%;
+  z-index: 4;
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .sonex-devices-section {
+    height: auto;
+    min-height: auto;
+    padding: 72px 0;
+  }
+
+  .sonex-devices-section__stage {
+    position: static;
+    min-height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+
+  .sonex-device {
+    position: static;
+    width: 100%;
+  }
+
+  .sonex-device--pc {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 640px) {
+  .sonex-devices-section__stage {
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,12 +8,20 @@ import max3dsIcon2 from '@assets/images/icon/3dsmax-icon2.png';
 import illustratorIcon2 from '@assets/images/icon/illustrator-icon2.png';
 import sonexLogo from '@assets/images/SONEX-logo.png';
 import sonexBg from '@assets/images/sonex-1.jpg';
+import sonexSubBg from '@assets/images/sonex-bg.jpg';
 import sonexDesignBg from '@assets/images/sonex-1-2.jpg';
 import sonexHeadphone from '@assets/images/sonex-2.png';
 import sonexDesignTypo from '@assets/images/SONEX-design-logo-typo.png';
 import sonexHeadphone1 from '@assets/images/sonex-headphone1.png';
 import sonexHeadphone2 from '@assets/images/sonex-headphone2.png';
 import sonexHeadphone3 from '@assets/images/sonex-headphone3.png';
+import sec03Pc from '@assets/images/sec03-pcver.jpg';
+import sec03Notebook from '@assets/images/sec03-notebookver.jpg';
+import sec03Tablet from '@assets/images/sec03-tabletver.jpg';
+import sec03Mobile from '@assets/images/sec03-mobilever.jpg';
+import sonexOutputImg from '@assets/images/SONEX.jpg';
+import sonexBrowserImg from '@assets/images/sonex-browser.jpg';
+import sonexClosingMockupImg from '@assets/images/sonex-mokup.png';
 import sonexArchiveScroll from '@assets/images/sonex_archive-scroll1.jpg';
 import sonexEsgScroll from '@assets/images/sonex_esg-scroll2.jpg';
 import sonexImacMockup from '@assets/images/sonex_imac-mokup.png';
@@ -21,6 +29,35 @@ import aurenBg from '@assets/images/auren-1.jpg';
 import aurenDesignBg from '@assets/images/auren-2.jpg';
 import aurenLogo from '@assets/images/AUREN-logo.png';
 import aurenPen from '@assets/images/AUREN-PEN.png';
+import aurenPc from '@assets/images/2sec03-pcver.jpg';
+import aurenNotebook from '@assets/images/2sec03-notebookver.jpg';
+import aurenTablet from '@assets/images/2sec03-tabletver.jpg';
+import aurenMobile from '@assets/images/2sec03-mobilever.jpg';
+import aurenOutputImg from '@assets/images/AUREN.jpg';
+import aurenBrowserImg from '@assets/images/auren-browser.jpg';
+import aurenClosingMockupImg from '@assets/images/auren-mokup.png';
+import mellowayKv from '@assets/images/melloway-kv.jpg';
+import mellowaySec02Bg from '@assets/images/melloway-sec02.jpg';
+import adventureVanImg from '@assets/images/Adventure-Van-side.png';
+import urbanEscapeImg from '@assets/images/Urban-Escape-img.png';
+import mellowayPc from '@assets/images/3sec03-pcver.jpg';
+import mellowayNotebook from '@assets/images/3sec03-notebookver.jpg';
+import mellowayTablet from '@assets/images/3sec03-tabletver.jpg';
+import mellowayMobile from '@assets/images/3sec03-mobilever.jpg';
+import mellowayOutputImg from '@assets/images/MELLOWAY.jpg';
+import mellowayBrowserImg from '@assets/images/melloway-browser.jpg';
+import mellowayClosingMockupImg from '@assets/images/melloway-mokup.png';
+import sec02Img1 from '@assets/images/sec02-img1.jpg';
+import sec02Img2 from '@assets/images/sec02-img2.jpg';
+import sec02Img3 from '@assets/images/sec02-img3.jpg';
+import sec02Img4 from '@assets/images/sec02-img4.jpg';
+import kv1 from '@assets/images/kv1.jpg';
+import kv2 from '@assets/images/kv2.jpg';
+import kv3 from '@assets/images/kv3.jpg';
+import kv4 from '@assets/images/kv4.jpg';
+import kv5 from '@assets/images/kv5.jpg';
+import kv6 from '@assets/images/kv6.jpg';
+import kv7 from '@assets/images/kv7.jpg';
 
 export const portfolioData = {
   owner: {
@@ -30,6 +67,15 @@ export const portfolioData = {
     tagline: '사용자 경험과 검색 최적화를 고려한 웹 서비스를 만듭니다.',
     email: 'lalajeong0117@gmail.com',
   },
+  kvSlides: [
+    { id: 'kv1', src: kv1, alt: '포트폴리오 키비주얼 이미지 1' },
+    { id: 'kv2', src: kv2, alt: '포트폴리오 키비주얼 이미지 2' },
+    { id: 'kv3', src: kv3, alt: '포트폴리오 키비주얼 이미지 3' },
+    { id: 'kv4', src: kv4, alt: '포트폴리오 키비주얼 이미지 4' },
+    { id: 'kv5', src: kv5, alt: '포트폴리오 키비주얼 이미지 5' },
+    { id: 'kv6', src: kv6, alt: '포트폴리오 키비주얼 이미지 6' },
+    { id: 'kv7', src: kv7, alt: '포트폴리오 키비주얼 이미지 7' },
+  ],
   about: {
     title: 'WHO AM I ?',
     contactInfo: [
@@ -127,19 +173,23 @@ export const portfolioData = {
         href: 'https://sonex-headphone.vercel.app/',
       },
     ],
+    periodTitle: 'PERIOD',
+    periodText: '2026.10 - 2026.12',
     processTitle: 'PROCESS',
     processText: '개인작업 100%',
     programTitle: 'PROGRAM',
     programIcons: [
-      { id: 'figma', label: 'Figma', icon: figmaIcon },
-      { id: 'antigravity', label: 'Antigravity', icon: antigravityIcon },
-      { id: 'chatgpt', label: 'ChatGPT', icon: chatGptIcon },
+      { id: 'figma', label: 'Figma', icon: figmaIcon, isWhite: true },
+      { id: 'antigravity', label: 'Antigravity', icon: antigravityIcon, isWhite: false },
+      { id: 'chatgpt', label: 'ChatGPT', icon: chatGptIcon, isWhite: true },
     ],
   },
   sonexDesignSection: {
     id: 'project-sonex-design',
-    category: 'PERSONAL PROJECT',
-    bgImage: sonexDesignBg,
+    category: 'DESIGN SYSTEM',
+    sectionSubtitle:
+      '무채색 팔레트와 Montserrat 서체로 제품의 질감과 실루엣을 강조했습니다.',
+    bgImage: null,
     designConcept: {
       title: 'DESGIN CONCEPT',
       paragraphs: [
@@ -178,6 +228,55 @@ export const portfolioData = {
       caption:
         '두 가지 무채색만을 사용해 메탈 소재의 질감과 제품 디테일에 온전히 시선이 모이도록 절제했습니다.',
     },
+  },
+  sonexSubPageBg: sonexSubBg,
+  sonexDevicesSection: {
+    id: 'project-sonex-devices',
+    title: 'DEVICES',
+    subtitle:
+      'PC·노트북·태블릿·모바일 각 화면 비율에 맞춰 여백과 정보 배치를 최적화한 반응형 UI입니다.',
+    devices: [
+      { id: 'pc', label: 'PC', image: sec03Pc, alt: 'SONEX PC 버전 화면' },
+      {
+        id: 'notebook',
+        label: 'NOTEBOOK',
+        image: sec03Notebook,
+        alt: 'SONEX 노트북 버전 화면',
+      },
+      {
+        id: 'tablet',
+        label: 'TABLET',
+        image: sec03Tablet,
+        alt: 'SONEX 태블릿 버전 화면',
+      },
+      {
+        id: 'mobile',
+        label: 'MOBILE',
+        image: sec03Mobile,
+        alt: 'SONEX 모바일 버전 화면',
+      },
+    ],
+  },
+  sonexOutputSection: {
+    id: 'project-sonex-output',
+    title: 'DESIGN OUTPUT',
+    subtitle:
+      '정밀한 음향 기술과 설계 구조가 한눈에 들어오도록 여백과 정렬을 절제해 완성한 SONEX 최종 UI입니다.',
+    image: sonexOutputImg,
+    alt: 'SONEX 최종 웹 UI 전체 시안',
+  },
+  sonexClosingSection: {
+    id: 'project-sonex-closing',
+    browserImage: {
+      src: sonexBrowserImg,
+      alt: 'SONEX 브랜드 스토리 웹 브라우저 화면',
+    },
+    mockupImage: {
+      src: sonexClosingMockupImg,
+      alt: 'SONEX 노트북 및 모바일 목업',
+    },
+    caption:
+      '각 브랜드가 가진 고유한 이야기를 구조와 흐름으로 풀어내며\n설계와 구현으로 완성했습니다.',
   },
   sonexMockupSection: {
     id: 'project-sonex-mockup',
@@ -220,19 +319,23 @@ export const portfolioData = {
       },
     ],
     btnBorderColor: '#CEA873',
+    periodTitle: 'PERIOD',
+    periodText: '2026.9 - 2026.10',
     processTitle: 'PROCESS',
     processText: '개인작업 100%',
     programTitle: 'PROGRAM',
     programIcons: [
-      { id: 'figma', label: 'Figma', icon: figmaIcon },
-      { id: 'antigravity', label: 'Antigravity', icon: antigravityIcon },
-      { id: 'chatgpt', label: 'ChatGPT', icon: chatGptIcon },
+      { id: 'figma', label: 'Figma', icon: figmaIcon, isWhite: true },
+      { id: 'antigravity', label: 'Antigravity', icon: antigravityIcon, isWhite: false },
+      { id: 'chatgpt', label: 'ChatGPT', icon: chatGptIcon, isWhite: true },
     ],
   },
   aurenDesignSection: {
     id: 'project-auren-design',
-    category: 'PERSONAL PROJECT',
-    bgImage: aurenDesignBg,
+    category: 'DESIGN SYSTEM',
+    sectionSubtitle:
+      '양피지 톤 배경과 세리프 타이포그래피로 클래식하고 묵직한 무드를 담아냈습니다.',
+    bgImage: null,
     designConcept: {
       title: 'DESGIN CONCEPT',
       paragraphs: [
@@ -270,6 +373,254 @@ export const portfolioData = {
       caption:
         '깊은 에스프레소 브라운과 골드 앰버 따뜻한 아이보리 조합으로 양피지와 잉크, 우드 배럴의 클래식한 온기를 담았습니다.',
     },
+  },
+  aurenSubPageBg: aurenDesignBg,
+  aurenDevicesSection: {
+    id: 'project-auren-devices',
+    title: 'DEVICES',
+    subtitle:
+      'PC·노트북·태블릿·모바일 각 화면 비율에 맞춰 여백과 정보 배치를 최적화한 반응형 UI입니다.',
+    devices: [
+      { id: 'pc', label: 'PC', image: aurenPc, alt: 'AUREN PC 버전 화면' },
+      {
+        id: 'notebook',
+        label: 'NOTEBOOK',
+        image: aurenNotebook,
+        alt: 'AUREN 노트북 버전 화면',
+      },
+      {
+        id: 'tablet',
+        label: 'TABLET',
+        image: aurenTablet,
+        alt: 'AUREN 태블릿 버전 화면',
+      },
+      {
+        id: 'mobile',
+        label: 'MOBILE',
+        image: aurenMobile,
+        alt: 'AUREN 모바일 버전 화면',
+      },
+    ],
+  },
+  aurenOutputSection: {
+    id: 'project-auren-output',
+    title: 'DESIGN OUTPUT',
+    subtitle:
+      '클래식한 세리프 타이포그래피와 우드·골드 톤의 조화가 돋보이도록 완성한 AUREN 최종 UI입니다.',
+    image: aurenOutputImg,
+    alt: 'AUREN 최종 웹 UI 전체 시안',
+  },
+  aurenClosingSection: {
+    id: 'project-auren-closing',
+    browserImage: {
+      src: aurenBrowserImg,
+      alt: 'AUREN 웹 브라우저 화면',
+    },
+    mockupImage: {
+      src: aurenClosingMockupImg,
+      alt: 'AUREN 노트북 및 모바일 목업',
+    },
+    caption:
+      '각 브랜드가 가진 고유한 이야기를 구조와 흐름으로 풀어내며\n설계와 구현으로 완성했습니다.',
+  },
+  mellowaySection: {
+    id: 'project-melloway',
+    category: 'TEAM PROJECT',
+    titleText: 'MELLOWAY',
+    titleFont: "'Bagel Fat One', cursive",
+    bgImage: mellowayKv,
+    fontColor: 'var(--font-color-white)',
+    btnBorderColor: 'rgba(253, 253, 253, 0.75)',
+    whiteProgramIcons: true,
+    overviewTitle: 'OVERVIEW',
+    overviewText:
+      '가상의 캠핑카 렌탈 브랜드 MELLOWAY 웹사이트를 제작한 팀 프로젝트입니다. 메인 담당인 코딩을 중심으로, UI 디자인과 SEO 최적화 작업까지 도맡아 했습니다.\n프로젝트 전반을 폭넓게 맡아 팀프로젝트의 완성도를 끌어올렸습니다.',
+    links: [
+      { id: 'figma', label: 'Figma', href: '#' },
+      { id: 'site', label: 'Site', href: '#' },
+    ],
+    periodTitle: 'PERIOD',
+    periodText: '2026.10 - 2026.12',
+    processTitle: 'PROCESS',
+    processText: 'Publishing 45% UI Design 40% SEO 15%',
+    programTitle: 'PROGRAM',
+    programIcons: [
+      { id: 'figma', label: 'Figma', icon: figmaIcon, isWhite: true },
+      { id: 'antigravity', label: 'Antigravity', icon: antigravityIcon, isWhite: false },
+      { id: 'chatgpt', label: 'ChatGPT', icon: chatGptIcon, isWhite: true },
+    ],
+  },
+  mellowayDesignSection: {
+    id: 'project-melloway-design',
+    category: null,
+    centerContent: true,
+    bgImage: mellowaySec02Bg,
+    fontColor: 'var(--font-color-white)',
+    swapBottomRow: true,
+    designConcept: {
+      title: 'DESGIN CONCEPT',
+      paragraphs: [
+        '캠핑카 여행이 지닌 여유롭고 따뜻한 감성을 살리기 위해 샌드·아이보리 톤의 배경과 넉넉한 여백으로 화면을 구성했습니다.',
+        '우드 인테리어·캠핑카 비주얼과 완만하게 이어지는 로드 곡선에 시선이 자연스럽게 머물도록 정리하여,',
+        'MELLOWAY가 제안하는 여정을 차분하고 깊이 있게 경험할 수 있는 랜딩페이지를 구현했습니다.',
+      ],
+    },
+    typography: {
+      title: 'TYPOGRAPHY',
+      typoText: 'MELLOWAY',
+      typoFont: "'Bagel Fat One', cursive",
+      paragraphs: [
+        '도톰하고 둥근 볼륨감이 살아 있는 디스플레이 서체 Bagel Fat One을 메인 폰트로 사용했습니다.',
+        '캠핑카를 타고 떠나는 자유롭고 유쾌한 여행의 인상을 더해 MELLOWAY만의 친근하고 따뜻한 무드를 강조했습니다.',
+      ],
+    },
+    usedColor: {
+      title: 'USED COLOR',
+      fixedSwatchBox: true,
+      swatches: [
+        { hex: '#2B8CE6', bg: '#2B8CE6', text: '#FDFDFD', border: 'none' },
+        { hex: '#85C9F9', bg: '#85C9F9', text: '#262626', border: 'none' },
+        { hex: '#C2E4FC', bg: '#C2E4FC', text: '#262626', border: 'none' },
+      ],
+      caption:
+        '선명한 오션 블루와 맑은 스카이 블루, 부드러운 아이스 블루 조합으로 호숫가와 하늘이 맞닿은 캠핑카 여행의 청량한 개방감을 담았습니다.',
+    },
+    productDesign: {
+      title: 'PRODUCT DESIGN',
+      customVehicles: [
+        {
+          id: 'adventure-van',
+          image: adventureVanImg,
+          alt: 'MELLOWAY Adventure Van 측면 디자인',
+          variant: 'adventure',
+        },
+        {
+          id: 'urban-escape',
+          image: urbanEscapeImg,
+          alt: 'MELLOWAY Urban Escape 측면 디자인',
+          variant: 'urban',
+        },
+      ],
+    },
+  },
+  mellowayDevicesSection: {
+    id: 'project-melloway-devices',
+    title: 'DEVICES',
+    subtitle:
+      'PC·노트북·태블릿·모바일 각 화면 비율에 맞춰 여백과 정보 배치를 최적화한 반응형 UI입니다.',
+    devices: [
+      { id: 'pc', label: 'PC', image: mellowayPc, alt: 'MELLOWAY PC 버전 화면' },
+      {
+        id: 'notebook',
+        label: 'NOTEBOOK',
+        image: mellowayNotebook,
+        alt: 'MELLOWAY 노트북 버전 화면',
+      },
+      {
+        id: 'tablet',
+        label: 'TABLET',
+        image: mellowayTablet,
+        alt: 'MELLOWAY 태블릿 버전 화면',
+      },
+      {
+        id: 'mobile',
+        label: 'MOBILE',
+        image: mellowayMobile,
+        alt: 'MELLOWAY 모바일 버전 화면',
+      },
+    ],
+  },
+  mellowayOutputSection: {
+    id: 'project-melloway-output',
+    title: 'DESIGN OUTPUT',
+    subtitle:
+      '청량한 오션·스카이 블루 컬러와 둥근 타이포그래피로 여행의 설렘과 정보를 직관적으로 담아낸 MELLOWAY 최종 UI입니다.',
+    image: mellowayOutputImg,
+    alt: 'MELLOWAY 최종 웹 UI 전체 시안',
+  },
+  mellowayClosingSection: {
+    id: 'project-melloway-closing',
+    browserImage: {
+      src: mellowayBrowserImg,
+      alt: 'MELLOWAY 웹 브라우저 화면',
+    },
+    mockupImage: {
+      src: mellowayClosingMockupImg,
+      alt: 'MELLOWAY 노트북 및 모바일 목업',
+    },
+    caption:
+      '각 브랜드가 가진 고유한 이야기를 구조와 흐름으로 풀어내며\n설계와 구현으로 완성했습니다.',
+  },
+  whatIMadeSection: {
+    id: 'projects',
+    title: 'WHAT I MADE',
+    programIcons: [
+      { id: 'figma', label: 'Figma', icon: figmaIcon, isWhite: true },
+      { id: 'antigravity', label: 'Antigravity', icon: antigravityIcon, isWhite: false },
+      { id: 'chatgpt', label: 'ChatGPT', icon: chatGptIcon, isWhite: true },
+    ],
+    cards: [
+      {
+        id: 'sonex',
+        workType: 'PERSONAL WORK',
+        title: 'SONEX',
+        titleFont: "'Montserrat', sans-serif",
+        titleWeight: 800,
+        overviewTitle: 'OVERVIEW',
+        description:
+          '기획부터 UI 디자인, 웹 구현까지 전 과정을 단독으로 완성한 가상 헤드폰 브랜드 SONEX의 공식 웹사이트입니다.',
+        period: '2026.10 -2026.12',
+        process: '개인작업 100%',
+        bgImage: sec02Img1,
+        fallbackBg: 'linear-gradient(135deg, #b8a398 0%, #6d5b54 100%)',
+        to: '/projects/sonex',
+      },
+      {
+        id: 'auren',
+        workType: 'PERSONAL WORK',
+        title: 'AUREN',
+        titleFont: "'Nanum Myeongjo', serif",
+        titleWeight: 400,
+        overviewTitle: 'OVERVIEW',
+        description:
+          '양피지 톤 배경과 세리프 타이포그래피로 클래식한 무드를 담아낸 가상 만년필 브랜드 AUREN의 첫 개인 랜딩페이지입니다.',
+        period: '2026.9 -2026.10',
+        process: '개인작업 100%',
+        bgImage: sec02Img2,
+        fallbackBg: 'linear-gradient(135deg, #9d8b80 0%, #5c4b41 100%)',
+        to: '/projects/auren',
+      },
+      {
+        id: 'melloway',
+        workType: 'TEAM WORK',
+        title: 'MELLOWAY',
+        titleFont: "'Bagel Fat One', cursive",
+        titleWeight: 400,
+        overviewTitle: 'OVERVIEW',
+        description:
+          '코딩을 메인으로 UI 디자인과 SEO 최적화까지 폭넓게 맡아 완성도를 높인 가상 캠핑카 렌탈 브랜드 MELLOWAY의 팀 프로젝트 웹사이트입니다.',
+        period: '2026.10 -2026.12',
+        process: 'Publishing 45% UI Design 40% SEO 15%',
+        bgImage: sec02Img3,
+        fallbackBg: 'linear-gradient(135deg, #4b5548 0%, #262b24 100%)',
+        to: '/projects/melloway',
+      },
+      {
+        id: 'ovel',
+        workType: 'TEAM WORK',
+        title: 'OVEL',
+        titleFont: "'Tenor Sans', sans-serif",
+        titleWeight: 400,
+        overviewTitle: 'OVERVIEW',
+        description:
+          '스테인리스의 견고함과 레드 포인트로 신뢰감을 살려 구조와 디테일이 돋보이게 설계한 가상 주방 브랜드 OVEL의 프라이팬 상세페이지입니다.',
+        period: '2026.12 -2026.12',
+        process: 'Detail Page Design 100%',
+        bgImage: sec02Img4,
+        fallbackBg: 'linear-gradient(135deg, #4e1f1c 0%, #220b09 100%)',
+        to: '/projects/ovel',
+      },
+    ],
   },
   projects: [],
 };

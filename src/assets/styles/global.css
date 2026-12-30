@@ -5,7 +5,10 @@
   --font-roboto: 'Roboto', sans-serif;
 
   /* Light Theme (Default) */
+  --main-color: #1213EA;
+  --point-color: #FF5B26;
   --main-font-color: #262626;
+  --font-color-white: #FDFDFD;
   --color-bg: #F8F8F8;
   --color-surface: #FFFFFF;
   --color-primary: #1211FF;
@@ -37,7 +40,7 @@ body {
   font-family: var(--font-body);
   transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 .font-display,
