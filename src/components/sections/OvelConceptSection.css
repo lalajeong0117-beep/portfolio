@@ -1,0 +1,114 @@
+.ovel-concept-section {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  height: 100vh;
+  max-height: 950px;
+  min-height: clamp(720px, 49.479vw, 950px);
+  margin: 100px auto 0;
+  background-color: #777777;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+.ovel-concept-section__grid {
+  height: 100%;
+  align-items: stretch;
+}
+
+/* 좌측 텍스트 영역 (1~3칼럼) */
+.ovel-concept-section__text-col {
+  grid-column: 1 / 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 2.5vw, 48px) 0;
+  z-index: 3;
+}
+
+.ovel-concept-section__block--key {
+  margin-top: clamp(64px, 6.25vw, 120px);
+}
+
+.ovel-concept-section__title {
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(1.1rem, 1.25vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--font-color-white);
+  margin-bottom: 20px;
+}
+
+.ovel-concept-section__body {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--font-color-white);
+  white-space: pre-line;
+}
+
+/* 우측 상세페이지 세로 3열 이미지 (4~12칼럼, 각 342px 폭, 하단 정렬) */
+.ovel-concept-section__strips-col {
+  grid-column: 4 / 13;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 342px));
+  justify-content: end;
+  align-items: end;
+  gap: 24px;
+  overflow: visible;
+  z-index: 2;
+}
+
+.ovel-concept-section__strip-img {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: fill;
+  display: block;
+  box-shadow: 12px 0 20px rgba(42, 41, 41, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .ovel-concept-section {
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    margin-top: 64px;
+    padding: 64px 0;
+  }
+
+  .ovel-concept-section__grid {
+    row-gap: 40px;
+  }
+
+  .ovel-concept-section__text-col {
+    grid-column: 1 / -1;
+    padding: 0;
+  }
+
+  .ovel-concept-section__block--key {
+    margin-top: 40px;
+  }
+
+  .ovel-concept-section__strips-col {
+    grid-column: 1 / -1;
+    height: auto;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ovel-concept-section__strips-col {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}

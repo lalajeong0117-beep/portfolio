@@ -1,0 +1,72 @@
+.ovel-closing-section {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  height: 100vh;
+  max-height: 950px;
+  min-height: clamp(720px, 49.479vw, 950px);
+  margin: 0 auto;
+  background-color: #777777;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.ovel-closing-section__grid {
+  align-items: center;
+}
+
+/* 좌/중앙 목업 (2~7칼럼) */
+.ovel-closing-section__mockup-col {
+  grid-column: 2 / 8;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.ovel-closing-section__mockup-img {
+  width: 100%;
+  max-width: clamp(360px, 33.07vw, 635px);
+  height: auto;
+  display: block;
+}
+
+/* 우측 마무리 텍스트 (8~12칼럼) */
+.ovel-closing-section__text-col {
+  grid-column: 8 / 13;
+  display: flex;
+  align-items: center;
+}
+
+.ovel-closing-section__text {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
+  font-weight: 300;
+  line-height: 1.6;
+  letter-spacing: 0;
+  color: var(--font-color-white);
+  white-space: pre-line;
+}
+
+@media (max-width: 1024px) {
+  .ovel-closing-section {
+    height: auto;
+    max-height: none;
+    min-height: auto;
+    padding: 72px 0;
+  }
+
+  .ovel-closing-section__grid {
+    row-gap: 32px;
+  }
+
+  .ovel-closing-section__mockup-col {
+    grid-column: 1 / -1;
+  }
+
+  .ovel-closing-section__text-col {
+    grid-column: 1 / -1;
+    justify-content: center;
+    text-align: center;
+  }
+}

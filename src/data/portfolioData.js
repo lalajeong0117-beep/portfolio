@@ -6,6 +6,11 @@ import photoshopIcon2 from '@assets/images/icon/photoshop-icon2.png';
 import autocadIcon2 from '@assets/images/icon/auto-cad-icon2.png';
 import max3dsIcon2 from '@assets/images/icon/3dsmax-icon2.png';
 import illustratorIcon2 from '@assets/images/icon/illustrator-icon2.png';
+import antigravityLogo from '@assets/images/icon/google_antigravity_logo.png';
+import chatgptLogo from '@assets/images/icon/chatgpt_logo.png';
+import vscodeLogo from '@assets/images/icon/vscode_logo.png';
+import twinmotionLogo from '@assets/images/icon/twinmotion_logo.png';
+import geminiLogo from '@assets/images/icon/gemini_logo.png';
 import sonexLogo from '@assets/images/SONEX-logo.png';
 import sonexBg from '@assets/images/sonex-1.jpg';
 import sonexSubBg from '@assets/images/sonex-bg.jpg';
@@ -47,10 +52,22 @@ import mellowayMobile from '@assets/images/3sec03-mobilever.jpg';
 import mellowayOutputImg from '@assets/images/MELLOWAY.jpg';
 import mellowayBrowserImg from '@assets/images/melloway-browser.jpg';
 import mellowayClosingMockupImg from '@assets/images/melloway-mokup.png';
+import ovelKv from '@assets/images/ovel-kv.png';
+import ovelSec02Bg from '@assets/images/4sec02-bg.jpg';
+import ovelPanImg from '@assets/images/4sec04-ovel-pan.png';
+import ovelMokupImg from '@assets/images/ovel-mokup.png';
+import ovelScrollImg1 from '@assets/images/4sec02-img1.jpg';
+import ovelScrollImg2 from '@assets/images/4sec02-img2.jpg';
+import ovelConceptImg1 from '@assets/images/4sec03-img1.jpg';
+import ovelConceptImg2 from '@assets/images/4sec03-img2.jpg';
+import ovelConceptImg3 from '@assets/images/4sec03-img3.jpg';
+import ovelClosingMockupImg from '@assets/images/ovel-mokup2.png';
 import sec02Img1 from '@assets/images/sec02-img1.jpg';
 import sec02Img2 from '@assets/images/sec02-img2.jpg';
 import sec02Img3 from '@assets/images/sec02-img3.jpg';
 import sec02Img4 from '@assets/images/sec02-img4.jpg';
+import withAiImg2 from '@assets/images/Rectangle 738.jpg';
+import withAiImg3 from '@assets/images/Rectangle 739.jpg';
 import kv1 from '@assets/images/kv1.jpg';
 import kv2 from '@assets/images/kv2.jpg';
 import kv3 from '@assets/images/kv3.jpg';
@@ -58,6 +75,7 @@ import kv4 from '@assets/images/kv4.jpg';
 import kv5 from '@assets/images/kv5.jpg';
 import kv6 from '@assets/images/kv6.jpg';
 import kv7 from '@assets/images/kv7.jpg';
+import lalaPic from '@assets/images/lala-pic.jpg';
 
 export const portfolioData = {
   owner: {
@@ -78,6 +96,7 @@ export const portfolioData = {
   ],
   about: {
     title: 'WHO AM I ?',
+    profileImage: lalaPic,
     contactInfo: [
       { label: 'NAME', value: '정라라', href: null, gap: 40 },
       {
@@ -120,6 +139,11 @@ export const portfolioData = {
         { id: 'autocad', label: 'AUTO CAD', icon: autocadIcon2 },
         { id: '3dsmax', label: '3ds MAX', icon: max3dsIcon2 },
         { id: 'illustrator', label: 'Illustrator', icon: illustratorIcon2 },
+        { id: 'antigravity', label: 'Google Antigravity', icon: antigravityLogo },
+        { id: 'chatgpt', label: 'ChatGPT', icon: chatgptLogo },
+        { id: 'vscode', label: 'VS Code', icon: vscodeLogo },
+        { id: 'twinmotion', label: 'Twinmotion', icon: twinmotionLogo },
+        { id: 'gemini', label: 'Gemini', icon: geminiLogo },
       ],
     },
   },
@@ -551,6 +575,121 @@ export const portfolioData = {
     caption:
       '각 브랜드가 가진 고유한 이야기를 구조와 흐름으로 풀어내며\n설계와 구현으로 완성했습니다.',
   },
+  ovelSection: {
+    id: 'project-ovel',
+    category: 'TEAM PROJECT',
+    titleText: 'OVEL',
+    titleFont: "'Tenor Sans', sans-serif",
+    bgImage: ovelKv,
+    fontColor: 'var(--font-color-white)',
+    btnBorderColor: 'rgba(253, 253, 253, 0.75)',
+    whiteProgramIcons: true,
+    overviewTitle: 'OVERVIEW',
+    overviewText:
+      '가상의 주방 브랜드 OVEL 프라이팬 웹사이트의 UI/UX 디자인을 맡아 제작한 팀 프로젝트입니다. 화면 구조 설계부터 비주얼 톤앤매너 정립까지 디자인 전반을 폭넓게 맡아\n완성도를 끌어올렸습니다.\n\n제품의 특장점이 직관적으로 전달되고 구매로 자연스럽게 이어지는 화면 흐름을 주도적으로 완성했습니다.',
+    links: [{ id: 'figma', label: 'Figma', href: '#' }],
+    periodTitle: 'PERIOD',
+    periodText: '2026.12 - 2026.12',
+    processTitle: 'PROCESS',
+    processText: '개인작업 100%',
+    programTitle: 'PROGRAM',
+    programIcons: [
+      { id: 'figma', label: 'Figma', icon: figmaIcon, isWhite: true },
+      { id: 'antigravity', label: 'Antigravity', icon: antigravityIcon, isWhite: false },
+      { id: 'chatgpt', label: 'ChatGPT', icon: chatGptIcon, isWhite: true },
+    ],
+  },
+  ovelDesignSection: {
+    id: 'project-ovel-design',
+    category: 'TEAM PROJECT',
+    bgImage: ovelSec02Bg,
+    fontColor: 'var(--font-color-white)',
+    swapBottomRow: true,
+    hideDivider: true,
+    designConcept: {
+      title: 'DESGIN CONCEPT',
+      paragraphs: [
+        '스테인리스 프라이팬 특유의 견고함과 신뢰감을 전달하기 위해 딥 차콜과 화이트의 뚜렷한 명안 대비 위에 레드 포인트 컬러를 사용했습니다.',
+        '브랜드의 핵심 스펙을 직관적인 조면과 단면 비주얼로 단계별로 풀어내,\n스크롤을 내리는 동안 제품의 구조적 완성도와 요리의 몰입감이 자연스럽게 이어지는 프리미엄 프라이팬 상세페이지를 구성했습니다.',
+      ],
+    },
+    typography: {
+      title: 'TYPOGRAPHY',
+      typoText: 'OVEL',
+      typoFont: "'Tenor Sans', sans-serif",
+      paragraphs: [
+        '군더더기 없이 정갈하고 세련된 비례감이 살아 있는 산세리프 서체 Tenor Sans를 메인 폰트로 사용했습니다.',
+        '스테인리스 프라이팬의 매끈한 금속 질감과 모던한 주방의 인상을 더해 OVEL만의 절제되고 고급스러운 무드를 강조했습니다.',
+      ],
+    },
+    usedColor: {
+      title: 'USED COLOR',
+      fixedSwatchBox: true,
+      swatches: [
+        { hex: '#CDCDCD', bg: '#CDCDCD', text: '#262626', border: 'none' },
+        { hex: '#E9E9E9', bg: '#E9E9E9', text: '#262626', border: 'none' },
+        { hex: '#D33114', bg: '#D33114', text: '#FDFDFD', border: 'none' },
+      ],
+      caption:
+        '스틸을 닮은 두 단계의 그레이로 단단한 기본기를 잡고, 불꽃 같은 레드 오렌지 포인트로 조리의 열기를 살렸습니다.',
+    },
+    productDesign: {
+      title: 'PRODUCT DESIGN',
+      singleImage: ovelPanImg,
+      singleAlt: 'OVEL 스테인리스 프라이팬 제품 이미지',
+    },
+  },
+  ovelUserFlowSection: {
+    id: 'project-ovel-userflow',
+    title: 'USER FLOW',
+    subtitle:
+      '무겁고 투박한 스텐팬의 편견을 깨고\n디자인과 편리함을 모두 잡도록 설계했습니다.',
+    steps: [
+      {
+        title: '문제 인식 단계',
+        description:
+          '투박한 디자인과 까다로운 관리,\n기존 스텐팬 사용의 망설임 공감',
+      },
+      {
+        title: '신뢰도 증명',
+        description:
+          '주방에 어우러지는 실사용 컷과 후기\n로 디자인 완성도와 실용성 동시 입증',
+      },
+      {
+        title: '솔루션 빌드업',
+        description:
+          '소재·열효율과 미니멀한 설계로 디자인\n과 편리함, 두 마리 토끼 강조',
+      },
+      {
+        title: '솔루션 제공',
+        description:
+          '쉬운 예열·관리 가이드와 라인업으로\nOVEL 선택 및 구매 전환 유도',
+      },
+    ],
+    mockupImage: ovelMokupImg,
+    scrollImage1: ovelScrollImg1,
+    scrollImage2: ovelScrollImg2,
+  },
+  ovelConceptSection: {
+    id: 'project-ovel-concept',
+    conceptTitle: 'CONCEPT EXPLAIN',
+    conceptBody:
+      '오벨 스텐팬의 매끄러운 표면과 다층 구조를\n중심으로 설계했습니다.\n\n핵심 기술을 시각적으로 정리하여 단순 스펙이\n아닌 선택 기준을 제시했습니다.\n어두운 톤의 배경과 레드 오렌지 포인트를 사용해\n단단하고 세련된 브랜드 감성을 표현했습니다.',
+    keyConceptTitle: 'KEY CONCEPT',
+    keyConceptBody: 'Smooth Surface / Even Heat\n/ Modern Mood',
+    images: [
+      { id: 'ovel-concept-1', src: ovelConceptImg1, alt: 'OVEL 컨셉 상세 이미지 1' },
+      { id: 'ovel-concept-2', src: ovelConceptImg2, alt: 'OVEL 컨셉 상세 이미지 2' },
+      { id: 'ovel-concept-3', src: ovelConceptImg3, alt: 'OVEL 컨셉 상세 이미지 3' },
+    ],
+  },
+  ovelClosingSection: {
+    id: 'project-ovel-closing',
+    mockupImage: ovelClosingMockupImg,
+    mockupAlt: 'OVEL 모바일 상세페이지 목업',
+    closingText:
+      '각 브랜드가 가진 고유한 이야기를 구조와 흐름으로 풀어내며\n설계와 구현으로 완성했습니다.',
+  },
   whatIMadeSection: {
     id: 'projects',
     title: 'WHAT I MADE',
@@ -569,7 +708,7 @@ export const portfolioData = {
         overviewTitle: 'OVERVIEW',
         description:
           '기획부터 UI 디자인, 웹 구현까지 전 과정을 단독으로 완성한 가상 헤드폰 브랜드 SONEX의 공식 웹사이트입니다.',
-        period: '2026.10 -2026.12',
+        period: '2026.10 - 2026.12',
         process: '개인작업 100%',
         bgImage: sec02Img1,
         fallbackBg: 'linear-gradient(135deg, #b8a398 0%, #6d5b54 100%)',
@@ -584,7 +723,7 @@ export const portfolioData = {
         overviewTitle: 'OVERVIEW',
         description:
           '양피지 톤 배경과 세리프 타이포그래피로 클래식한 무드를 담아낸 가상 만년필 브랜드 AUREN의 첫 개인 랜딩페이지입니다.',
-        period: '2026.9 -2026.10',
+        period: '2026.9 - 2026.10',
         process: '개인작업 100%',
         bgImage: sec02Img2,
         fallbackBg: 'linear-gradient(135deg, #9d8b80 0%, #5c4b41 100%)',
@@ -599,7 +738,7 @@ export const portfolioData = {
         overviewTitle: 'OVERVIEW',
         description:
           '코딩을 메인으로 UI 디자인과 SEO 최적화까지 폭넓게 맡아 완성도를 높인 가상 캠핑카 렌탈 브랜드 MELLOWAY의 팀 프로젝트 웹사이트입니다.',
-        period: '2026.10 -2026.12',
+        period: '2026.10 - 2026.12',
         process: 'Publishing 45% UI Design 40% SEO 15%',
         bgImage: sec02Img3,
         fallbackBg: 'linear-gradient(135deg, #4b5548 0%, #262b24 100%)',
@@ -614,11 +753,42 @@ export const portfolioData = {
         overviewTitle: 'OVERVIEW',
         description:
           '스테인리스의 견고함과 레드 포인트로 신뢰감을 살려 구조와 디테일이 돋보이게 설계한 가상 주방 브랜드 OVEL의 프라이팬 상세페이지입니다.',
-        period: '2026.12 -2026.12',
+        period: '2026.12 - 2026.12',
         process: 'Detail Page Design 100%',
         bgImage: sec02Img4,
         fallbackBg: 'linear-gradient(135deg, #4e1f1c 0%, #220b09 100%)',
         to: '/projects/ovel',
+      },
+    ],
+  },
+  withAiSection: {
+    id: 'with-ai',
+    title: 'WITH AI',
+    cards: [
+      {
+        id: 'ai-stack',
+        type: 'morph',
+        title: 'Creative AI Stack',
+        description:
+          '기획과 비주얼 생성부터 코드 구현까지, 작업 단계마다 최적의 AI 툴을 조합해 사용합니다.',
+      },
+      {
+        id: 'plan-visual',
+        type: 'image',
+        title: 'PLAN & VISUAL',
+        description:
+          'ChatGPT·Gemini로 콘셉트와 구조, UI 카피를 설계하고 Google Image Flow로 톤앤매너에 맞는 키 비주얼을 제작합니다.',
+        image: withAiImg2,
+        alt: 'PLAN & VISUAL AI 비주얼 이미지',
+      },
+      {
+        id: 'code-human-touch',
+        type: 'image',
+        title: 'Code & Human Touch',
+        description:
+          'VS Code·Google Antigravity로 반응형과 GSAP 모션을 구현하고, 여백과 웹 접근성까지 직접 다듬어 완성합니다.',
+        image: withAiImg3,
+        alt: 'Code & Human Touch 구현 이미지',
       },
     ],
   },

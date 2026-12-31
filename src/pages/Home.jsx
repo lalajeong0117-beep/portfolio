@@ -2,6 +2,7 @@ import SeoHead from '@/components/common/SeoHead';
 import HeroKV from '@/components/sections/HeroKV';
 import AboutSection from '@/components/sections/AboutSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
+import WithAiSection from '@/components/sections/WithAiSection';
 import StatementBannerSection from '@/components/sections/StatementBannerSection';
 import { portfolioData } from '@/data/portfolioData';
 
@@ -18,6 +19,7 @@ function Home({ isDark, onToggleTheme }) {
       <HeroKV isDark={isDark} onToggleTheme={onToggleTheme} />
       <AboutSection />
       <ProjectsSection />
+      <WithAiSection />
       <StatementBannerSection />
     </>
   );

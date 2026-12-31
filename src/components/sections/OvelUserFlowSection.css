@@ -1,0 +1,176 @@
+.ovel-userflow-section {
+  position: relative;
+  width: 100%;
+  max-width: 1920px;
+  height: 100vh;
+  max-height: 950px;
+  min-height: clamp(720px, 49.479vw, 950px);
+  margin: 0 auto;
+  background-color: #777777;
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+}
+
+.ovel-userflow-section__grid {
+  height: 100%;
+  align-items: stretch;
+}
+
+/* 좌측 USER FLOW 컬럼 (1~4칼럼) */
+.ovel-userflow-section__flow-col {
+  grid-column: 1 / 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 2.5vw, 48px) 0;
+  z-index: 3;
+}
+
+.ovel-userflow-section__title {
+  font-family: var(--font-roboto);
+  font-optical-sizing: auto;
+  font-variation-settings: 'wdth' 100;
+  font-size: clamp(1.1rem, 1.25vw, 24px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--font-color-white);
+  margin-bottom: 16px;
+}
+
+.ovel-userflow-section__subtitle {
+  font-family: var(--font-body);
+  font-size: clamp(0.95rem, 0.9375vw, 18px);
+  font-weight: 300;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: var(--font-color-white);
+  white-space: pre-line;
+  margin-bottom: clamp(28px, 2.5vw, 48px);
+}
+
+.ovel-userflow-section__steps {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: fit-content;
+  max-width: 100%;
+  gap: 8px;
+}
+
+.ovel-userflow-section__step-item {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ovel-userflow-section__card {
+  width: clamp(260px, 17.8125vw, 342px);
+  max-width: 100%;
+  height: clamp(104px, 6.77vw, 130px);
+  padding: 16px 20px;
+  border-radius: 8px;
+  background-color: #d33114;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+
+.ovel-userflow-section__card-title {
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.042vw, 18px);
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--font-color-white);
+  margin-bottom: 6px;
+}
+
+.ovel-userflow-section__card-desc {
+  font-family: var(--font-body);
+  font-size: clamp(0.875rem, 0.9375vw, 16px);
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--font-color-white);
+  white-space: pre-line;
+}
+
+.ovel-userflow-section__arrow {
+  color: var(--font-color-white);
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0.9;
+}
+
+/* 중앙 모바일 목업 (5~6칼럼, 우측 스트립 좌측 가장자리에 살짝 걸침) */
+.ovel-userflow-section__mockup-col {
+  grid-column: 5 / 7;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-top: clamp(28px, 3.5vw, 64px);
+  margin-right: clamp(-36px, -2vw, -16px);
+  z-index: 4;
+}
+
+.ovel-userflow-section__mockup-img {
+  width: clamp(200px, 14.5vw, 278px);
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.3));
+}
+
+/* 우측 상세페이지 세로 2열 스트립 (7~12칼럼, 각 342x950 사이즈) */
+.ovel-userflow-section__strips-col {
+  grid-column: 7 / 13;
+  grid-row: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 342px));
+  justify-content: end;
+  gap: 24px;
+  align-items: stretch;
+  overflow: visible;
+  z-index: 2;
+}
+
+.ovel-userflow-section__strip-img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  display: block;
+  box-shadow: 12px 0 20px rgba(42, 41, 41, 0.2);
+}
+
+@media (max-width: 1024px) {
+  .ovel-userflow-section {
+    height: auto;
+    min-height: auto;
+    padding: 72px 0;
+  }
+
+  .ovel-userflow-section__grid {
+    row-gap: 40px;
+  }
+
+  .ovel-userflow-section__flow-col,
+  .ovel-userflow-section__mockup-col,
+  .ovel-userflow-section__strips-col {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    height: auto;
+    margin-right: 0;
+    padding-top: 0;
+    justify-content: center;
+  }
+
+  .ovel-userflow-section__strip-img {
+    height: auto;
+  }
+}

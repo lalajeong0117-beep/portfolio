@@ -223,12 +223,14 @@ function ProjectDesignSection({ data }) {
               </p>
             ))}
           </div>
-          <div
-            className={`sonex-design-section__divider${
-              data.fontColor ? ' sonex-design-section__divider--light' : ''
-            }`}
-            aria-hidden="true"
-          />
+          {!data.hideDivider && (
+            <div
+              className={`sonex-design-section__divider${
+                data.fontColor ? ' sonex-design-section__divider--light' : ''
+              }`}
+              aria-hidden="true"
+            />
+          )}
         </div>
 
         <div className="sonex-design-section__typography sonex-design-reveal">

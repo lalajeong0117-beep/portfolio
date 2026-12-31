@@ -120,7 +120,7 @@
 
 .sonex-design-section__body {
   font-family: var(--font-body);
-  font-size: clamp(0.95rem, 0.9375vw, 18px);
+  font-size: clamp(16px, 1.05vw, 18px);
   font-weight: 300;
   line-height: 1.65;
   letter-spacing: 0;

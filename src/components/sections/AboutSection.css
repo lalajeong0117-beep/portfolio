@@ -1,11 +1,15 @@
 .about-section {
+  position: relative;
+  z-index: 2;
   width: 100%;
   max-width: 1920px;
   min-height: clamp(720px, 100vh, 950px);
   margin: 0 auto;
   padding: 66px 0 120px;
+  background-color: var(--color-bg);
   display: flex;
   align-items: flex-start;
+  transition: background-color 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .about-section__title {
@@ -26,19 +30,20 @@
   color: #ffffff;
 }
 
-/* 좌측 사각 프로필 & 인적사항 영역 (12칼럼 중 1~4칼럼) */
-.about-section__profile-col {
+/* 좌측 사각 프로필 영역 (12칼럼 중 1~4칼럼) */
+.about-section__avatar-wrap {
   grid-column: 1 / 5;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  padding-top: 0;
+  margin-bottom: 30px;
 }
 
 .about-section__avatar-shape {
   width: clamp(220px, 17.8125vw, 342px);
-  aspect-ratio: 342 / 395;
+  aspect-ratio: 342 / 430;
   border-radius: 0;
+  overflow: hidden;
   background: linear-gradient(
     145deg,
     rgba(18, 19, 234, 0.1),
@@ -46,8 +51,15 @@
     rgba(255, 91, 38, 0.08)
   );
   border: 1px solid var(--color-border);
-  margin-bottom: 30px;
   transition: background 0.4s ease, border-color 0.4s ease;
+}
+
+.about-section__avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 [data-theme='dark'] .about-section__avatar-shape {
@@ -60,15 +72,19 @@
 }
 
 .about-section__contact-list {
+  grid-column: 1 / 5;
   width: clamp(220px, 17.8125vw, 342px);
   display: flex;
   flex-direction: column;
   gap: 14px;
+  align-self: start;
 }
 
 .about-section__contact-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: clamp(88px, 5.625vw, 108px) minmax(0, 1fr);
   align-items: baseline;
+  column-gap: 12px;
 }
 
 .about-section__contact-label {
@@ -106,11 +122,12 @@ a.about-section__contact-value:hover {
   color: #d4d4d8;
 }
 
-/* 우측 소개 & 정보 영역 (12칼럼 중 5~12칼럼) */
-.about-section__content-col {
+/* 우측 상단 소개 & EDUCATION/EXPERIENCE 영역 (12칼럼 중 5~12칼럼) */
+.about-section__top-content {
   grid-column: 5 / 13;
   display: flex;
   flex-direction: column;
+  margin-bottom: 30px;
 }
 
 .about-section__catchphrase {
@@ -150,11 +167,18 @@ a.about-section__contact-value:hover {
   color: #d4d4d8;
 }
 
-/* 하단 2×2 정보 그리드 */
-.about-section__info-grid {
+/* 하단 정보 그리드 (EDUCATION & EXPERIENCE / LISENCE & SKILLS) */
+.about-section__info-grid,
+.about-section__bottom-info {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(28px, 2.3vw, 44px) clamp(24px, 2.5vw, 48px);
+}
+
+.about-section__bottom-info {
+  grid-column: 5 / 13;
+  align-items: start;
+  align-self: start;
 }
 
 .about-section__info-heading {
@@ -212,8 +236,8 @@ a.about-section__contact-value:hover {
 }
 
 .about-section__skills-row {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(32px, 40px));
   align-items: center;
   gap: 14px;
 }
@@ -225,11 +249,6 @@ a.about-section__contact-value:hover {
   width: 40px;
   height: 40px;
   border-radius: 8px;
-  transition: transform 0.22s ease;
-}
-
-.about-section__skill-item:hover {
-  transform: translateY(-4px);
 }
 
 .about-section__skill-icon {
@@ -245,13 +264,31 @@ a.about-section__contact-value:hover {
     padding: 80px 0;
   }
 
-  .about-section__profile-col {
-    grid-column: 1 / -1;
-    align-items: center;
-    margin-bottom: 36px;
+  .about-section__title {
+    order: 1;
   }
 
-  .about-section__content-col {
+  .about-section__avatar-wrap {
+    order: 2;
+    grid-column: 1 / -1;
+    align-items: center;
+    margin-bottom: 24px;
+  }
+
+  .about-section__contact-list {
+    order: 3;
+    grid-column: 1 / -1;
+    margin: 0 auto 36px;
+  }
+
+  .about-section__top-content {
+    order: 4;
+    grid-column: 1 / -1;
+    margin-bottom: 32px;
+  }
+
+  .about-section__bottom-info {
+    order: 5;
     grid-column: 1 / -1;
   }
 }

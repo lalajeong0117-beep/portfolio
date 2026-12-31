@@ -9,70 +9,126 @@ const PRIMARY_PHRASES = ['THINK IT.', 'DESIGN IT.', 'BUILD IT.'];
 const ALT_PHRASES = ['MAKE IT BOLD.', 'MAKE IT WORK.'];
 
 function StatementBannerSection() {
+  const wrapperRef = useRef(null);
   const sectionRef = useRef(null);
   const phraseRefs = useRef([]);
   const toggleRef = useRef(null);
-  const [isPrimary, setIsPrimary] = useState(true);
+  // 최초 진입 시 OFF 상태가 활성화
+  const [isPrimary, setIsPrimary] = useState(false);
+  const hasInteractedRef = useRef(false);
 
+  // 최초 진입 시 자동 페이드업 (마우스 휠 없이)
   useEffect(() => {
     const ctx = gsap.context(() => {
       const phrases = phraseRefs.current.filter(Boolean);
+      const lastIdx = phrases.length - 1;
+      const earlierPhrases = phrases.slice(0, lastIdx);
+      const lastPhrase = phrases[lastIdx];
 
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: sectionRef.current,
-          start: 'top top',
-          end: '+=900',
-          pin: true,
-          scrub: 0.6,
-          anticipatePin: 1,
+          start: 'top 65%',
+          once: true,
         },
       });
 
-      // 핀 고정 상태에서 왼쪽 문구부터 오른쪽 마지막 문구까지 차례대로 페이드업 후 핀 해제
-      tl.fromTo(
-        phrases,
-        { yPercent: 115, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 1,
-          stagger: 0.7,
-          ease: 'power3.out',
-        }
-      ).fromTo(
-        toggleRef.current,
-        { y: 18, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.5, ease: 'power2.out' },
-        '-=0.3'
-      );
+      if (earlierPhrases.length) {
+        tl.fromTo(
+          earlierPhrases,
+          { yPercent: 115, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.85,
+            stagger: 0.35,
+            ease: 'power3.out',
+          }
+        );
+      }
+
+      if (lastPhrase) {
+        tl.fromTo(
+          lastPhrase,
+          { yPercent: 115, opacity: 0 },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: 'power3.out',
+          },
+          earlierPhrases.length ? '-=0.25' : 0
+        );
+      }
+
+      if (toggleRef.current) {
+        tl.fromTo(
+          toggleRef.current,
+          { y: 24, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.85,
+            ease: 'power3.out',
+          },
+          '<'
+        );
+      }
     }, sectionRef);
 
     return () => ctx.revert();
   }, []);
 
-  // 탭 버튼 전환 시 문구 부드러운 교체 연출
+  // ON/OFF 버튼 클릭 시 문구 왼쪽→오른쪽 순차 페이드업, ON 완료 후 아래 Contact/Footer로 자동 스크롤
   useEffect(() => {
+    if (!hasInteractedRef.current) return;
+
     const phrases = phraseRefs.current.filter(Boolean);
     if (!phrases.length) return;
 
-    gsap.fromTo(
-      phrases,
-      { yPercent: 45, opacity: 0 },
-      {
-        yPercent: 0,
-        opacity: 1,
-        duration: 0.45,
-        stagger: 0.08,
-        ease: 'power3.out',
-      }
-    );
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        phrases,
+        { yPercent: 115, opacity: 0 },
+        {
+          yPercent: 0,
+          opacity: 1,
+          duration: 0.7,
+          stagger: 0.32,
+          ease: 'power3.out',
+          onComplete: () => {
+            if (!isPrimary) return;
+            const contactTarget =
+              document.querySelector('#contact') ||
+              document.querySelector('footer');
+            if (contactTarget) {
+              const targetY =
+                contactTarget.getBoundingClientRect().top + window.scrollY;
+              const scrollProxy = { y: window.scrollY };
+              gsap.to(scrollProxy, {
+                y: targetY,
+                duration: 1.0,
+                ease: 'power3.inOut',
+                onUpdate: () => window.scrollTo(0, scrollProxy.y),
+              });
+            }
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, [isPrimary]);
 
   const activePhrases = isPrimary ? PRIMARY_PHRASES : ALT_PHRASES;
 
+  const handleToggle = () => {
+    hasInteractedRef.current = true;
+    setIsPrimary((prev) => !prev);
+  };
+
   return (
-    <div className="statement-banner-wrapper">
+    <div ref={wrapperRef} className="statement-banner-wrapper">
       <section
         ref={sectionRef}
         className={`statement-banner${isPrimary ? '' : ' statement-banner--alt'}`}
@@ -87,12 +143,14 @@ function StatementBannerSection() {
               aria-pressed={isPrimary}
               aria-label={
                 isPrimary
-                  ? '슬로건 모드 전환 (현재: THINK IT. DESIGN IT. BUILD IT.)'
-                  : '슬로건 모드 전환 (현재: MAKE IT BOLD. MAKE IT WORK.)'
+                  ? '슬로건 모드 전환 (현재: ON)'
+                  : '슬로건 모드 전환 (현재: OFF)'
               }
-              onClick={() => setIsPrimary((prev) => !prev)}
+              onClick={handleToggle}
             >
-              <span className="statement-banner__toggle-label">ON</span>
+              <span className="statement-banner__toggle-label">
+                {isPrimary ? 'ON' : 'OFF'}
+              </span>
               <span
                 className="statement-banner__toggle-circle"
                 aria-hidden="true"

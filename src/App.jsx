@@ -8,10 +8,14 @@ import Home from '@/pages/Home';
 import SonexDetailPage from '@/pages/SonexDetailPage';
 import AurenDetailPage from '@/pages/AurenDetailPage';
 import MellowayDetailPage from '@/pages/MellowayDetailPage';
-import ProjectComingSoonPage from '@/pages/ProjectComingSoonPage';
+import OvelDetailPage from '@/pages/OvelDetailPage';
 import NotFound from '@/pages/NotFound';
 
 gsap.registerPlugin(ScrollTrigger);
+
+if (typeof window !== 'undefined' && 'scrollRestoration' in window.history) {
+  window.history.scrollRestoration = 'manual';
+}
 
 class RouteErrorBoundary extends Component {
   constructor(props) {
@@ -58,15 +62,25 @@ function ScrollManager({ lenisRef }) {
     const lenis = lenisRef.current;
 
     if (hash) {
-      const target = document.querySelector(hash);
-      if (target) {
+      const scrollToHash = () => {
+        const target = document.querySelector(hash);
+        if (!target) return;
         if (lenis) {
-          lenis.scrollTo(target, { offset: 0 });
+          lenis.scrollTo(target, { offset: 0, immediate: true, force: true });
         } else {
-          target.scrollIntoView({ behavior: 'smooth' });
+          target.scrollIntoView({ behavior: 'auto', block: 'start' });
         }
-        return;
-      }
+        ScrollTrigger.update();
+      };
+
+      scrollToHash();
+
+      const rafId = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+        scrollToHash();
+      });
+
+      return () => window.cancelAnimationFrame(rafId);
     }
 
     if (lenis) {
@@ -97,6 +111,10 @@ function App() {
 
   // Lenis 스무스 스크롤 & GSAP ScrollTrigger 동기화
   useEffect(() => {
+    if (!window.location.hash) {
+      window.scrollTo(0, 0);
+    }
+
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -139,10 +157,7 @@ function App() {
             <Route path="/projects/sonex" element={<SonexDetailPage />} />
             <Route path="/projects/auren" element={<AurenDetailPage />} />
             <Route path="/projects/melloway" element={<MellowayDetailPage />} />
-            <Route
-              path="/projects/ovel"
-              element={<ProjectComingSoonPage title="OVEL" />}
-            />
+            <Route path="/projects/ovel" element={<OvelDetailPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </RouteErrorBoundary>
