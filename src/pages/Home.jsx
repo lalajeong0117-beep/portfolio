@@ -4,6 +4,7 @@ import AboutSection from '@/components/sections/AboutSection';
 import ProjectsSection from '@/components/sections/ProjectsSection';
 import WithAiSection from '@/components/sections/WithAiSection';
 import StatementBannerSection from '@/components/sections/StatementBannerSection';
+import ContactSection from '@/components/sections/ContactSection';
 import { portfolioData } from '@/data/portfolioData';
 
 function Home({ isDark, onToggleTheme }) {
@@ -21,6 +22,7 @@ function Home({ isDark, onToggleTheme }) {
       <ProjectsSection />
       <WithAiSection />
       <StatementBannerSection />
+      <ContactSection />
     </>
   );
 }
