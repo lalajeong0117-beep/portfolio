@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import githubIcon from '@assets/images/icon/github-icon.svg';
 import instaIcon from '@assets/images/icon/insta-icon.svg';
 import emailIcon from '@assets/images/icon/email-icon.svg';
 import resumeIcon from '@assets/images/icon/resume-icon.svg';
+import blogIcon from '@assets/images/icon/blog-icon.svg';
 import { portfolioData } from '@/data/portfolioData';
 import './ContactSection.css';
 
@@ -43,6 +45,12 @@ const DEPTH_LAYERS = Array.from({ length: 14 }, (_, index) => index);
 
 const CONTACT_LINKS = [
   {
+    id: 'github',
+    label: 'GitHub (@lalajeong0117-beep)',
+    href: 'https://github.com/lalajeong0117-beep',
+    icon: githubIcon,
+  },
+  {
     id: 'instagram',
     label: 'Instagram (@kimdururumii)',
     href: 'https://www.instagram.com/kimdururumii/',
@@ -61,6 +69,12 @@ const CONTACT_LINKS = [
     label: '이력서 PDF 보기',
     href: '/20270102_Resume.PDF',
     icon: resumeIcon,
+  },
+  {
+    id: 'blog',
+    label: '네이버 블로그 (reallalaland)',
+    href: 'https://blog.naver.com/reallalaland',
+    icon: blogIcon,
   },
 ];
 
